@@ -14,7 +14,7 @@
 Customers need a convenient way to browse a restaurant menu, customize meals, submit delivery details, and follow an order. Restaurant staff need a way to review incoming orders and update preparation status. The original Cairo Bites application mainly supported menu browsing and a browser-based cart; this project extends it with order tracking and a basic restaurant dashboard.
 
 ### 2. Application Overview
-Cairo Bites is a browser-based ordering and restaurant-management prototype for Egyptian cuisine. Customers browse categories, inspect item details, add items to a cart, select optional add-ons, provide delivery details, and choose a payment demonstration. Restaurant staff can view locally stored orders, update statuses, and create custom menu-item records. Data is stored in the browser's localStorage; this is a front-end prototype, not a shared production backend.
+Cairo Bites is a browser-based ordering and restaurant-management prototype for Egyptian cuisine. Customers browse categories, inspect item details, add items to a cart, select optional add-ons, provide delivery details, and choose a payment demonstration. Restaurant staff can view locally stored orders, update statuses, and create custom food/drink items. Custom items are loaded into the customer menu on page load in the same browser. Data is stored in the browser's localStorage; this is a front-end prototype, not a shared production backend.
 
 ### 3. Selected Design Patterns
 - **Decorator:** MenuItemDecorator and AddOnDecorator wrap a menu item and add options such as extra cheese, sauce, or toppings while retaining the wrapped item's interface.
@@ -51,13 +51,16 @@ The application uses HTML5, CSS3, and vanilla JavaScript ES6 classes. Pattern im
 2. During checkout, PaymentProcessor receives a concrete strategy based on the selected method and invokes its pay operation.
 3. After successful demo checkout, RestaurantOrderManager creates and stores an order.
 4. Restaurant staff open the dashboard and change the order status.
-5. OrderStatusSubject updates the status and notifies its registered observers.
+5. OrderStatusSubject updates the status and notifies its registered observers. The dashboard listens for the status-change event and refreshes; a storage listener also refreshes it when an order is created or changed in another tab of the same browser.
 
 ### 9. Benefits
 The patterns isolate changing behaviors from stable workflows, reduce conditional logic and subclass combinations, and make it easier to add payment methods, menu add-ons, product types, or status listeners. This supports lower coupling and higher cohesion than placing all responsibilities in page scripts.
 
 ### 10. Limitations and Future Work
-localStorage is browser-specific and does not synchronize orders between different customers' and restaurant staff's devices. Real authentication, database persistence, inventory synchronization, delivery integration, and payment gateway integration require a backend and external services.
+localStorage is browser-specific: the dashboard can refresh across tabs in the same browser, but it does not synchronize orders between different devices or different users. Custom menu items are also browser-local. There is no staff authentication or authorization, and card/wallet options are simulations only. Real multi-user order management, shared inventory, secure staff access, delivery integration, and payment processing require a backend, database, and external services.
 
-### 11. Conclusion
+### 11. Verification and Manual Test Plan
+The source code was reviewed for script dependencies, pattern wiring, and the customer-to-dashboard data flow. A full interactive browser test has not been executed as part of this repository review. Before submission, manually verify: (1) add a base meal and a customized version and confirm they remain separate cart lines; (2) change quantities and confirm subtotal plus the 15 EGP delivery fee; (3) place a cash order and confirm it appears in the dashboard; (4) repeat with card and wallet demo methods and confirm the interface clearly states no real payment occurs; (5) update an order through Preparing, Ready, and Delivered and confirm the Observer event refreshes the dashboard and latest-status record; (6) open checkout and dashboard in separate tabs of the same browser and confirm storage changes refresh the dashboard; (7) create a food item and a drink item in the dashboard and confirm each appears in the matching customer-menu category after reloading; (8) try invalid item names/prices and confirm invalid entries are rejected; and (9) reload pages to confirm cart and orders persist in the same browser.
+
+### 12. Conclusion
 Cairo Bites demonstrates a customer ordering flow and a basic restaurant dashboard while applying five course design patterns to practical problems in the application.

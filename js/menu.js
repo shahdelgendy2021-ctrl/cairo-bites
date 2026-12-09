@@ -48,12 +48,12 @@ function renderCategory(categoryName, containerId, items) {
 }
 
 // Filter menu by category
-function filterMenu(category) {
+function filterMenu(category, button) {
     // Update active button
     document.querySelectorAll('.filter-btn').forEach(btn => {
         btn.classList.remove('active');
     });
-    event.target.classList.add('active');
+    (button || document.querySelector('.filter-btn')).classList.add('active');
 
     // Hide/show categories
     const categories = {

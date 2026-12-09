@@ -12,6 +12,8 @@ Cairo Bites is a responsive food-ordering and restaurant-management web applicat
 | Salma Mohammed | 192200198 |
 | Habiba Saad Salem | 192300005 |
 | Farah Tamer | 192200073 |
+| Nancy Mohammed | 192200204 |
+| Shahd Ismail | 192300203 |
 
 ## Main Features
 

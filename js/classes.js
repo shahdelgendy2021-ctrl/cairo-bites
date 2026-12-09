@@ -134,8 +134,10 @@ class OrderManager {
 
     // Public method to add item (accepts optional quantity)
     addItem(item, qty = 1) {
+        // Keep differently customized versions of the same meal as separate cart lines.
+        const itemSignature = JSON.stringify(item.toJSON());
         const existingItemIndex = this.#items.findIndex(
-            cartItem => cartItem.item.name === item.name
+            cartItem => JSON.stringify(cartItem.item.toJSON()) === itemSignature
         );
 
         if (existingItemIndex !== -1) {

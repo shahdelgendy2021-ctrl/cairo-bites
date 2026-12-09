@@ -31,3 +31,14 @@ FoodItemCreator ..> FoodItem : creates
 DrinkItemCreator ..> DrinkItem : creates
 class RestaurantOrderManager
 RestaurantOrderManager ..> OrderStatusSubject : creates
+
+class RestaurantOrderManager {
+  +getInstance()
+  +createOrder(data)
+  +getOrders()
+  +updateStatus(id, status)
+}
+RestaurantOrderManager ..> OrderStatusSubject : creates
+RestaurantDashboardObserver ..> RestaurantDashboard : dispatches browser event
+class RestaurantDashboard
+RestaurantDashboard ..> RestaurantOrderManager : reads and updates

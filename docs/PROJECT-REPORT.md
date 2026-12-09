@@ -7,6 +7,8 @@
 | Salma Mohammed | 192200198 |
 | Habiba Saad Salem | 192300005 |
 | Farah Tamer | 192200073 |
+| Nancy Mohammed | 192200204 |
+| Shahd Ismail | 192300203 |
 
 ### 1. Problem Description
 Customers need a convenient way to browse a restaurant menu, customize meals, submit delivery details, and follow an order. Restaurant staff need a way to review incoming orders and update preparation status. The original Cairo Bites application mainly supported menu browsing and a browser-based cart; this project extends it with order tracking and a basic restaurant dashboard.

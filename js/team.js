@@ -1,9 +1,8 @@
+// Team details supplied so far. Replace the two pending entries when their names and IDs are confirmed.
 const teamMembers = [
   { name: "Salma Mohammed", studentId: "192200198" },
-  { name: "Shahd Ismail", studentId: "192300203" },
-  { name: "Nancy Mohamed", studentId: "192200204" },
-  { name: "Habiba Saad Salem", studentId: "192300005" },
-  { name: "Farah Tamer", studentId: "192200073" }
+  { name: "Team Member 2", studentId: "To be confirmed" },
+  { name: "Team Member 3", studentId: "To be confirmed" }
 ];
 function renderTeam() {
   const grid = document.querySelector("#teamGrid");

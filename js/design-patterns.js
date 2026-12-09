@@ -104,6 +104,8 @@ class RestaurantOrderManager {
   }
   save() { localStorage.setItem(this.storageKey, JSON.stringify(this.orders)); }
   createOrder(data) {
+    // Preserve updates made by another tab before appending a new order.
+    this.refresh();
     const record = Object.assign({}, data, {
       id: "CB-" + Date.now(), status: "Pending", createdAt: new Date().toISOString()
     });

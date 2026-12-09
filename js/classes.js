@@ -34,6 +34,9 @@ class MenuItem {
 
     // Deserialize from localStorage
     static fromJSON(data) {
+        if (data.type === 'AddOnDecorator' && window.CairoBitesPatterns) {
+            return new window.CairoBitesPatterns.AddOnDecorator(MenuItem.fromJSON(data.item), data.addOn);
+        }
         if (data.type === 'FoodItem') {
             return new FoodItem(data.name, data.price, data.image, data.description || '', data.category || '', data.nutrition || {});
         } else if (data.type === 'DrinkItem') {

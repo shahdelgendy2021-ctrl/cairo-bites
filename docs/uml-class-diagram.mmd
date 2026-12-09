@@ -1,0 +1,33 @@
+classDiagram
+class MenuItem
+class FoodItem
+class DrinkItem
+MenuItem <|-- FoodItem
+MenuItem <|-- DrinkItem
+class MenuItemDecorator
+class AddOnDecorator
+MenuItemDecorator o-- MenuItem
+MenuItemDecorator <|-- AddOnDecorator
+class PaymentStrategy
+class CashPaymentStrategy
+class CardDemoPaymentStrategy
+class WalletDemoPaymentStrategy
+class PaymentProcessor
+PaymentStrategy <|-- CashPaymentStrategy
+PaymentStrategy <|-- CardDemoPaymentStrategy
+PaymentStrategy <|-- WalletDemoPaymentStrategy
+PaymentProcessor o-- PaymentStrategy
+class OrderStatusSubject
+class CustomerOrderObserver
+class RestaurantDashboardObserver
+OrderStatusSubject o-- CustomerOrderObserver
+OrderStatusSubject o-- RestaurantDashboardObserver
+class MenuItemCreator
+class FoodItemCreator
+class DrinkItemCreator
+MenuItemCreator <|-- FoodItemCreator
+MenuItemCreator <|-- DrinkItemCreator
+FoodItemCreator ..> FoodItem : creates
+DrinkItemCreator ..> DrinkItem : creates
+class RestaurantOrderManager
+RestaurantOrderManager ..> OrderStatusSubject : creates

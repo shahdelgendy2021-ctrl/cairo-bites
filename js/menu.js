@@ -1,5 +1,12 @@
 // Render menu categories with horizontal scrolling
 
+// Escape user-created text before inserting it into menu-card HTML.
+function escapeMenuText(value) {
+    return String(value ?? '').replace(/[&<>"']/g, char => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[char]));
+}
+
 // Render category items
 function renderCategory(categoryName, containerId, items) {
     const container = document.querySelector(`#${containerId}`);
@@ -15,12 +22,12 @@ function renderCategory(categoryName, containerId, items) {
         card.innerHTML = `
             <a class="view-link" href="item.html?id=${itemIndex}">
                 <div class="card-image-wrapper">
-                    <img src="${item.image}" alt="${item.name}" onerror="this.src='https://via.placeholder.com/300x200?text=${encodeURIComponent(item.name)}'">
+                    <img src="${item.image}" alt="${escapeMenuText(item.name)}" onerror="this.src='https://via.placeholder.com/300x200?text=${encodeURIComponent(item.name)}'">
                 </div>
             </a>
             <div class="card-content">
-                <h4><a class="view-link" href="item.html?id=${itemIndex}">${item.name}</a></h4>
-                <p class="card-description">${item.description}</p>
+                <h4><a class="view-link" href="item.html?id=${itemIndex}">${escapeMenuText(item.name)}</a></h4>
+                <p class="card-description">${escapeMenuText(item.description)}</p>
                 <div class="card-footer">
                     <span class="card-price">${item.price} EGP</span>
                     <button class="add-order-btn">

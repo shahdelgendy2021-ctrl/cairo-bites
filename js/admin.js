@@ -13,12 +13,25 @@ document.addEventListener("DOMContentLoaded", () => {
  }
  form.addEventListener("submit",e=>{
   e.preventDefault();
-  const data={name:document.querySelector("#newItemName").value.trim(),price:Number(document.querySelector("#newItemPrice").value),description:document.querySelector("#newItemDescription").value.trim(),category:document.querySelector("#newItemType").value==="drink"?"drinks":"mainDishes"};
+  const name=document.querySelector("#newItemName").value.trim();
+  const price=Number(document.querySelector("#newItemPrice").value);
+  if (!name || !Number.isFinite(price) || price <= 0) {
+   message.textContent="Enter a valid item name and a price greater than zero.";
+   return;
+  }
+  const data={name,price,description:document.querySelector("#newItemDescription").value.trim(),category:document.querySelector("#newItemType").value==="drink"?"drinks":"mainDishes"};
   const creator=data.category==="drinks"?new CairoBitesPatterns.DrinkItemCreator():new CairoBitesPatterns.FoodItemCreator();
   const item=creator.createItem(data);
   const custom=JSON.parse(localStorage.getItem("cairoBitesCustomMenu")||"[]");custom.push(item.toJSON());localStorage.setItem("cairoBitesCustomMenu",JSON.stringify(custom));
   message.textContent=item.name+" saved to this browser's custom menu list. Shared inventory requires a backend.";
   form.reset();
+ });
+ // Observer subscription: refresh the view whenever the status subject publishes.
+ window.addEventListener("cairoBites:orderStatusChanged", render);
+ // localStorage events fire in other tabs, allowing this dashboard to refresh
+ // when a customer places an order in a separate tab of the same browser.
+ window.addEventListener("storage", event => {
+  if (event.key === "cairoBitesRestaurantOrders") render();
  });
  render();
 });

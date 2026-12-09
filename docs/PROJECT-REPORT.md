@@ -1,6 +1,13 @@
 # Cairo Bites – Food Ordering and Restaurant Management System
 ## Software Design Patterns Course Project Report (Working Draft)
 
+### Project Team
+| Name | Student ID |
+|---|---|
+| Salma Mohammed | 192200198 |
+| Habiba Saad Salem | 192300005 |
+| Farah Tamer | 192200073 |
+
 ### 1. Problem Description
 Customers need a convenient way to browse a restaurant menu, customize meals, submit delivery details, and follow an order. Restaurant staff need a way to review incoming orders and update preparation status. The original Cairo Bites application mainly supported menu browsing and a browser-based cart; this project extends it with order tracking and a basic restaurant dashboard.
 

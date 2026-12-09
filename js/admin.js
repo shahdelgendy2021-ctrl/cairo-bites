@@ -22,7 +22,16 @@ document.addEventListener("DOMContentLoaded", () => {
   const data={name,price,description:document.querySelector("#newItemDescription").value.trim(),category:document.querySelector("#newItemType").value==="drink"?"drinks":"mainDishes"};
   const creator=data.category==="drinks"?new CairoBitesPatterns.DrinkItemCreator():new CairoBitesPatterns.FoodItemCreator();
   const item=creator.createItem(data);
-  const custom=JSON.parse(localStorage.getItem("cairoBitesCustomMenu")||"[]");custom.push(item.toJSON());localStorage.setItem("cairoBitesCustomMenu",JSON.stringify(custom));
+  let custom=[];
+  try {
+   const stored=JSON.parse(localStorage.getItem("cairoBitesCustomMenu")||"[]");
+   custom=Array.isArray(stored)?stored:[];
+  } catch(error) {
+   message.textContent="Saved custom menu data is invalid. Clear the browser's custom menu data before adding another item.";
+   return;
+  }
+  custom.push(item.toJSON());
+  localStorage.setItem("cairoBitesCustomMenu",JSON.stringify(custom));
   message.textContent=item.name+" saved to this browser's custom menu list. Shared inventory requires a backend.";
   form.reset();
  });

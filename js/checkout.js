@@ -127,7 +127,9 @@ if (checkoutBtn) {
             `Subtotal: ${subtotal} EGP\n` +
             `Delivery: ${delivery} EGP\n` +
             `Total: ${total} EGP\n\n` +
-            `Thank you for your order!`;
+            `Payment: ${paymentResult.method}\\n` +
+            `Order ID: ${savedOrder.id}\\nStatus: ${savedOrder.status}\\n\\n` +
+            paymentResult.message + `\\n\\nThank you for your order!`;
 
         alert(message);
 

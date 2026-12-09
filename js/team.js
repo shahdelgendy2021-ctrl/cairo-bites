@@ -1,8 +1,8 @@
-// Team details supplied so far. Replace the two pending entries when their names and IDs are confirmed.
+// Cairo Bites project team
 const teamMembers = [
   { name: "Salma Mohammed", studentId: "192200198" },
-  { name: "Team Member 2", studentId: "To be confirmed" },
-  { name: "Team Member 3", studentId: "To be confirmed" }
+  { name: "Habiba Saad Salem", studentId: "192300005" },
+  { name: "Farah Tamer", studentId: "192200073" }
 ];
 function renderTeam() {
   const grid = document.querySelector("#teamGrid");

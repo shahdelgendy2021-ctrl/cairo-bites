@@ -2,7 +2,9 @@
 const teamMembers = [
   { name: "Salma Mohammed", studentId: "192200198" },
   { name: "Habiba Saad Salem", studentId: "192300005" },
-  { name: "Farah Tamer", studentId: "192200073" }
+  { name: "Farah Tamer", studentId: "192200073" },
+  { name: "Nancy Mohammed", studentId: "192200204" },
+  { name: "Shahd Ismail", studentId: "192300203" }
 ];
 function renderTeam() {
   const grid = document.querySelector("#teamGrid");

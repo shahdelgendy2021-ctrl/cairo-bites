@@ -105,7 +105,13 @@ class OrderManager {
     #storageKey = 'cairoBitesCart';
 
     constructor() {
-        this.loadFromStorage();
+        // design-patterns.js defines AddOnDecorator after this file is loaded.
+        // Defer cart deserialization until the remaining scripts have executed.
+        if (window.CairoBitesPatterns) {
+            this.loadFromStorage();
+        } else {
+            setTimeout(() => this.loadFromStorage(), 0);
+        }
     }
 
     // Load cart from localStorage

@@ -89,18 +89,31 @@ class RestaurantOrderManager {
   constructor() {
     if (RestaurantOrderManager.instance) return RestaurantOrderManager.instance;
     this.storageKey = "cairoBitesRestaurantOrders";
-    this.orders = JSON.parse(localStorage.getItem(this.storageKey) || "[]");
+    this.refresh();
     RestaurantOrderManager.instance = this;
+  }
+  refresh() {
+    try {
+      const stored = JSON.parse(localStorage.getItem(this.storageKey) || "[]");
+      this.orders = Array.isArray(stored) ? stored : [];
+    } catch (error) {
+      console.error("Unable to read restaurant orders:", error);
+      this.orders = [];
+    }
+    return this.orders;
   }
   save() { localStorage.setItem(this.storageKey, JSON.stringify(this.orders)); }
   createOrder(data) {
+    // Preserve updates made by another tab before appending a new order.
+    this.refresh();
     const record = Object.assign({}, data, {
       id: "CB-" + Date.now(), status: "Pending", createdAt: new Date().toISOString()
     });
     this.orders.unshift(record); this.save(); return record;
   }
-  getOrders() { return this.orders.slice(); }
+  getOrders() { this.refresh(); return this.orders.slice(); }
   updateStatus(id, status) {
+    this.refresh();
     const record = this.orders.find(item => item.id === id);
     if (!record) return false;
     const subject = new OrderStatusSubject(record);

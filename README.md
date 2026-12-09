@@ -29,9 +29,9 @@ Cairo Bites is a responsive food-ordering and restaurant-management web applicat
 - Open the Restaurant Dashboard at `admin.html`.
 - View orders created in the current browser.
 - Update order status: Pending, Preparing, Ready, Delivered, or Cancelled.
-- Create food or drink menu-item records through the dashboard.
+- Create food or drink menu items through the dashboard; saved items appear in the customer menu after reloading in the same browser.
 
-> **Prototype note:** The project currently stores cart and restaurant order data in the browser's localStorage. Orders are not synchronized between different devices or users. Card and mobile-wallet payment options are demonstrations only; no real payment is processed.
+> **Prototype note:** The project currently stores cart and restaurant order data in the browser's localStorage. Orders and custom menu items are not synchronized between different devices or users. The dashboard can refresh from another tab in the same browser. There is no staff authentication. Card and mobile-wallet payment options are demonstrations only; no real payment is processed.
 
 ## Design Patterns Applied
 
@@ -105,6 +105,20 @@ cairo-bites/
 ## Existing OOP Concepts
 
 The original application also demonstrates encapsulation, inheritance, and polymorphism in `js/classes.js`. These are object-oriented programming concepts and complement the design patterns implemented for the course project.
+
+## Manual Verification Checklist
+
+- [ ] Add a base item and a customized version; confirm separate cart lines.
+- [ ] Change quantities and confirm subtotal and the 15 EGP delivery fee.
+- [ ] Place an order and confirm it appears in the dashboard.
+- [ ] Test cash, card-demo, and wallet-demo checkout messages.
+- [ ] Update order status and confirm the Observer refreshes the dashboard.
+- [ ] Open customer checkout and dashboard in separate tabs; confirm storage updates refresh the dashboard.
+- [ ] Create a food item and a drink item; reload the customer menu and confirm both appear in their categories.
+- [ ] Try invalid item names/prices and confirm they are rejected.
+- [ ] Reload pages and confirm cart and orders persist in the same browser.
+
+These are manual checks to perform; they are not claimed as completed automated/browser tests.
 
 ## Future Improvements
 

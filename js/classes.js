@@ -105,7 +105,13 @@ class OrderManager {
     #storageKey = 'cairoBitesCart';
 
     constructor() {
-        this.loadFromStorage();
+        // design-patterns.js defines AddOnDecorator after this file is loaded.
+        // Defer cart deserialization until the remaining scripts have executed.
+        if (window.CairoBitesPatterns) {
+            this.loadFromStorage();
+        } else {
+            setTimeout(() => this.loadFromStorage(), 0);
+        }
     }
 
     // Load cart from localStorage
@@ -298,6 +304,22 @@ const allMenuItems = [
     ...menu.drinks,
     ...menu.desserts
 ];
+
+// Load dashboard-created menu items from this browser so they also appear
+// in the customer menu. This remains browser-local until a backend is added.
+try {
+    const customItems = JSON.parse(localStorage.getItem('cairoBitesCustomMenu') || '[]');
+    customItems.forEach(data => {
+        const customItem = MenuItem.fromJSON(data);
+        const category = menu[customItem.category] ? customItem.category :
+            (customItem instanceof DrinkItem ? 'drinks' : 'mainDishes');
+        customItem.category = category;
+        menu[category].push(customItem);
+        allMenuItems.push(customItem);
+    });
+} catch (error) {
+    console.error('Unable to load custom menu items:', error);
+}
 
 // Ensure each item has rating and calories (provide sensible defaults)
 allMenuItems.forEach(i => {

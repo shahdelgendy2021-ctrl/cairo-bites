@@ -43,6 +43,12 @@ function initNavbarScroll() {
     }
 }
 
+function escapeMenuText(value) {
+    return String(value ?? '').replace(/[&<>"']/g, char => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[char]));
+}
+
 // Populate item details page based on `id` query param
 document.addEventListener('DOMContentLoaded', () => {
     initMobileMenu();
@@ -88,18 +94,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const html = `
         <div class="item-image">
-            <img src="${item.image}" alt="${item.name}" onerror="this.src='https://via.placeholder.com/600x400?text=${encodeURIComponent(item.name)}'">
+            <img src="${item.image}" alt="${escapeMenuText(item.name)}" onerror="this.src='https://via.placeholder.com/600x400?text=${encodeURIComponent(item.name)}'">
         </div>
         <div class="item-details">
-            <h1>${item.name}</h1>
+            <h1>${escapeMenuText(item.name)}</h1>
             <div class="item-meta">
                 <div class="meta-pill">Price: <strong> ${item.price} EGP</strong></div>
-                <div class="meta-pill">Category: <strong> ${item.category || 'General'}</strong></div>
+                <div class="meta-pill">Category: <strong> ${escapeMenuText(item.category || 'General')}</strong></div>
             </div>
             <div class="item-meta">
                 <div>${renderStars(item.rating || 0)} <span style="margin-left:8px">${(item.rating||0).toFixed(1)}</span></div>
             </div>
-            <p>${item.description || ''}</p>
+            <p>${escapeMenuText(item.description || '')}</p>
             ${nutritionHtml}
             <div class="checkout-card" style="margin-top:18px;padding:18px">
                 <h3>Customize your meal</h3><p>Choose optional add-ons:</p>

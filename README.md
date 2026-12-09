@@ -5,6 +5,14 @@ Cairo Bites is a responsive food-ordering and restaurant-management web applicat
 **Course project:** Software Design Patterns  
 **Technology:** HTML5, CSS3, Vanilla JavaScript (ES6+), browser localStorage
 
+## Project Team
+
+| Name | Student ID |
+|---|---|
+| Salma Mohammed | 192200198 |
+| Habiba Saad Salem | 192300005 |
+| Farah Tamer | 192200073 |
+
 ## Main Features
 
 ### Customer side

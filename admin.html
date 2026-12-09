@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Restaurant Dashboard | Cairo Bites</title><link rel="stylesheet" href="css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></head>
+<body><header class="navbar"><div class="nav-container"><a class="logo" href="index.html"><i class="fas fa-utensils"></i><span>Cairo Bites</span></a>
+<nav class="nav-menu"><a class="nav-btn" href="index.html">Home</a><a class="nav-btn" href="menu.html">Menu</a><a class="nav-btn active" href="admin.html">Restaurant Dashboard</a><a class="nav-btn" href="team.html">Team</a></nav></div></header>
+<main class="container"><div class="section-header"><h2>Restaurant Management Dashboard</h2><p class="section-subtitle">Review incoming orders and update their preparation status.</p></div>
+<section class="checkout-card" style="margin:2rem 0"><h3><i class="fas fa-receipt"></i> Incoming Orders</h3><div id="adminOrders"></div></section>
+<section class="checkout-card" style="margin:2rem 0"><h3><i class="fas fa-plus-circle"></i> Add Menu Item</h3>
+<form id="addMenuItemForm"><div class="form-group"><label for="newItemName">Item name</label><input id="newItemName" required></div>
+<div class="form-group"><label for="newItemPrice">Price (EGP)</label><input id="newItemPrice" type="number" min="1" required></div>
+<div class="form-group"><label for="newItemType">Type</label><select id="newItemType"><option value="food">Food</option><option value="drink">Drink</option></select></div>
+<div class="form-group"><label for="newItemDescription">Description</label><textarea id="newItemDescription" rows="2"></textarea></div>
+<button class="btn-primary" type="submit">Create Menu Item</button></form><p id="adminMessage" role="status"></p></section></main>
+<script src="js/classes.js"></script><script src="js/design-patterns.js"></script><script src="js/admin.js"></script></body></html>

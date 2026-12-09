@@ -1,5 +1,5 @@
 # Cairo Bites – Food Ordering and Restaurant Management System
-## Software Design Patterns Course Project Report (Working Draft)
+## Software Design Patterns Course Project Report
 
 ### Project Team
 | Name | Student ID |

@@ -12,7 +12,9 @@ class MenuItemDecorator {
 }
 class AddOnDecorator extends MenuItemDecorator {
   constructor(item, addOn) { super(item); this.addOn = addOn; }
+  get price() { return this.getPrice(); }
   getPrice() { return super.getPrice() + this.addOn.price; }
+  toJSON() { return { type: "AddOnDecorator", item: this.item.toJSON(), addOn: this.addOn }; }
   getDescription() { return [super.getDescription(), this.addOn.name].filter(Boolean).join(" + "); }
   displayInfo() { return this.item.name + " + " + this.addOn.name + " — " + this.getPrice() + " EGP"; }
 }

@@ -34,6 +34,9 @@ class MenuItem {
 
     // Deserialize from localStorage
     static fromJSON(data) {
+        if (data.type === 'AddOnDecorator' && window.CairoBitesPatterns) {
+            return new window.CairoBitesPatterns.AddOnDecorator(MenuItem.fromJSON(data.item), data.addOn);
+        }
         if (data.type === 'FoodItem') {
             return new FoodItem(data.name, data.price, data.image, data.description || '', data.category || '', data.nutrition || {});
         } else if (data.type === 'DrinkItem') {
@@ -131,8 +134,10 @@ class OrderManager {
 
     // Public method to add item (accepts optional quantity)
     addItem(item, qty = 1) {
+        // Keep differently customized versions of the same meal as separate cart lines.
+        const itemSignature = JSON.stringify(item.toJSON());
         const existingItemIndex = this.#items.findIndex(
-            cartItem => cartItem.item.name === item.name
+            cartItem => JSON.stringify(cartItem.item.toJSON()) === itemSignature
         );
 
         if (existingItemIndex !== -1) {

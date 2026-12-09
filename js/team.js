@@ -1,134 +1,24 @@
-// Team members data
+// Cairo Bites project team
 const teamMembers = [
-    {
-        name: "Shahd Ismail",
-        role: "192300203",
-        social: {
-            facebook: "#",
-            instagram: "#",
-            twitter: "#"
-        }
-    },
-    {
-        name: "Lojain Hesham",
-        role: "192200304",
-        social: {
-            facebook: "#",
-            instagram: "#",
-            twitter: "#"
-        }
-    },
-    {
-        name: "Nancy Mohamed",
-        role: "192200204",
-        social: {
-            facebook: "#",
-            instagram: "#",
-            linkedin: "#"
-        }
-    },
-    {
-        name: "Salma Mohamed",
-        role: "192200204",
-        social: {
-            facebook: "#",
-            instagram: "#",
-            twitter: "#"
-        }
-    },
-    {
-        name: "malak mahdi",
-        role: "122300003",
-        social: {
-            facebook: "#",
-            instagram: "#",
-            linkedin: "#"
-        }
-    }
+  { name: "Salma Mohammed", studentId: "192200198" },
+  { name: "Habiba Saad Salem", studentId: "192300005" },
+  { name: "Farah Tamer", studentId: "192200073" }
 ];
-
-// Render team members
 function renderTeam() {
-    const teamGrid = document.querySelector('#teamGrid');
-    if (!teamGrid) return;
-    
-    teamGrid.innerHTML = '';
-    
-    teamMembers.forEach(member => {
-        const card = document.createElement('div');
-        card.className = 'team-card';
-        
-        card.innerHTML = `
-            <div class="team-card-content">
-                <h3>${member.name}</h3>
-                <span class="team-card-role-badge">${member.role}</span>
-            </div>
-        `;
-        
-        teamGrid.appendChild(card);
-    });
+  const grid = document.querySelector("#teamGrid");
+  if (!grid) return;
+  grid.innerHTML = teamMembers.map(member =>
+    '<article class="team-card"><div class="team-card-content"><h3>' +
+    member.name + '</h3><span class="team-card-role-badge">Student ID: ' +
+    member.studentId + '</span></div></article>'
+  ).join("");
 }
-
-// Mobile menu toggle
-function initMobileMenu() {
-    const menuToggle = document.querySelector('.mobile-menu-toggle');
-    const navMenu = document.querySelector('.nav-menu');
-    
-    if (menuToggle && navMenu) {
-        menuToggle.addEventListener('click', () => {
-            menuToggle.classList.toggle('active');
-            navMenu.classList.toggle('active');
-            document.body.style.overflow = navMenu.classList.contains('active') ? 'hidden' : '';
-        });
-        
-        const navLinks = navMenu.querySelectorAll('.nav-btn');
-        navLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                menuToggle.classList.remove('active');
-                navMenu.classList.remove('active');
-                document.body.style.overflow = '';
-            });
-        });
-        
-        document.addEventListener('click', (e) => {
-            if (!navMenu.contains(e.target) && !menuToggle.contains(e.target)) {
-                menuToggle.classList.remove('active');
-                navMenu.classList.remove('active');
-                document.body.style.overflow = '';
-            }
-        });
-    }
-}
-
-// Navbar scroll effect
-function initNavbarScroll() {
-    const navbar = document.querySelector('.navbar');
-    if (navbar) {
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 50) {
-                navbar.classList.add('scrolled');
-            } else {
-                navbar.classList.remove('scrolled');
-            }
-        });
-    }
-}
-
-// Initialize the app
-document.addEventListener('DOMContentLoaded', () => {
-    renderTeam();
-    order.updateCartBadge();
-    initMobileMenu();
-    initNavbarScroll();
-    
-    // Newsletter enter key
-    const newsletterInput = document.querySelector('#newsletterInput');
-    if (newsletterInput) {
-        newsletterInput.addEventListener('keypress', (e) => {
-            if (e.key === 'Enter') {
-                subscribeNewsletter();
-            }
-        });
-    }
+document.addEventListener("DOMContentLoaded", () => {
+  renderTeam();
+  if (typeof order !== "undefined") order.updateCartBadge();
+  const toggle = document.querySelector(".mobile-menu-toggle");
+  const nav = document.querySelector(".nav-menu");
+  if (toggle && nav) toggle.addEventListener("click", () => {
+    toggle.classList.toggle("active"); nav.classList.toggle("active");
+  });
 });
-

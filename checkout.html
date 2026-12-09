@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Checkout - Cairo Bites</title>
+    <title>Cairo Bites - Food Ordering and Restaurant Management System</title>
     <link rel="stylesheet" href="css/style.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -33,6 +33,7 @@
                     <span class="cart-badge" id="cartBadge">0</span>
                     <span>Cart</span>
                 </a>
+                <a href="admin.html" class="nav-btn"><i class="fas fa-clipboard-list"></i> <span>Restaurant</span></a>
             </nav>
         </div>
     </header>
@@ -104,6 +105,7 @@
                             <p class="total-label">Total:</p>
                             <p id="total" class="total-amount">0 EGP</p>
                         </div>
+                        <div class="form-group"><label for="paymentMethod">Payment Method</label><select id="paymentMethod"><option value="cash">Cash on Delivery</option><option value="card">Card (Demo)</option><option value="wallet">Mobile Wallet (Demo)</option></select><small>Card and wallet options are simulations only; no real payment is processed.</small></div>
                         <button id="checkoutBtn" class="btn-checkout">
                             <i class="fas fa-check"></i>
                             Place Order
@@ -138,6 +140,7 @@
                         <li><a href="index.html">Home</a></li>
                         <li><a href="menu.html">Menu</a></li>
                         <li><a href="team.html">Our Team</a></li>
+                        <li><a href="admin.html">Restaurant Dashboard</a></li>
                         <li><a href="checkout.html">Cart</a></li>
                     </ul>
                 </div>
@@ -168,6 +171,7 @@
     </footer>
 
     <script src="js/classes.js"></script>
+    <script src="js/design-patterns.js"></script>
     <script src="js/checkout.js"></script>
 </body>
 </html>

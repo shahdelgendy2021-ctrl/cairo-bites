@@ -101,6 +101,12 @@ document.addEventListener('DOMContentLoaded', () => {
             </div>
             <p>${item.description || ''}</p>
             ${nutritionHtml}
+            <div class="checkout-card" style="margin-top:18px;padding:18px">
+                <h3>Customize your meal</h3><p>Choose optional add-ons:</p>
+                <div id="addOnOptions">
+                    ${CairoBitesPatterns.MENU_ADD_ONS.map(addOn => '<label style="display:block;margin:8px 0"><input type="checkbox" value="' + addOn.id + '"> ' + addOn.name + ' (+' + addOn.price + ' EGP)</label>').join('')}
+                </div>
+            </div>
 
             <div style="margin-top:18px; display:flex; gap:12px; align-items:center;">
                 <label for="qtyInput" style="font-weight:600">Quantity:</label>
@@ -120,7 +126,12 @@ document.addEventListener('DOMContentLoaded', () => {
             qty = parseInt(qtyInput.value) || 1;
             if (qty < 1) qty = 1;
         }
-        order.addItem(item, qty);
+        let customizedItem = item;
+        document.querySelectorAll('#addOnOptions input:checked').forEach(input => {
+            const addOn = CairoBitesPatterns.MENU_ADD_ONS.find(option => option.id === input.value);
+            if (addOn) customizedItem = new CairoBitesPatterns.AddOnDecorator(customizedItem, addOn);
+        });
+        order.addItem(customizedItem, qty);
     });
 
     // Update cart badge if needed

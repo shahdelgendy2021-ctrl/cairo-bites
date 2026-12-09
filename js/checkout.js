@@ -90,6 +90,27 @@ if (checkoutBtn) {
         const delivery = 15;
         const total = subtotal + delivery;
         const itemCount = order.getItemCount();
+        const paymentMethod = document.querySelector("#paymentMethod")?.value || "cash";
+        const paymentProcessor = new CairoBitesPatterns.PaymentProcessor(
+            CairoBitesPatterns.createPaymentStrategy(paymentMethod)
+        );
+        const paymentResult = paymentProcessor.checkout(total);
+        if (!paymentResult.success) {
+            order.showToast("Payment could not be completed.", "error");
+            return;
+        }
+        const manager = CairoBitesPatterns.RestaurantOrderManager.getInstance();
+        const savedOrder = manager.createOrder({
+            customer: customerData,
+            items: items.map(cartItem => ({
+                name: cartItem.item.name,
+                quantity: cartItem.quantity,
+                unitPrice: cartItem.item.price,
+                total: cartItem.getTotalPrice()
+            })),
+            subtotal, deliveryFee: delivery, total,
+            paymentMethod: paymentResult.method
+        });
 
         // Create order summary
         const orderSummary = items.map(cartItem => 
@@ -106,7 +127,9 @@ if (checkoutBtn) {
             `Subtotal: ${subtotal} EGP\n` +
             `Delivery: ${delivery} EGP\n` +
             `Total: ${total} EGP\n\n` +
-            `Thank you for your order!`;
+            `Payment: ${paymentResult.method}\n` +
+            `Order ID: ${savedOrder.id}\nStatus: ${savedOrder.status}\n\n` +
+            paymentResult.message + `\n\nThank you for your order!`;
 
         alert(message);
 

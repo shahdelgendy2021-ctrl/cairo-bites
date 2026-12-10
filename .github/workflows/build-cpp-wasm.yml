@@ -1,7 +1,7 @@
 name: Build and Browser-Test C++ WebAssembly Patterns
 on:
   push:
-    branches: [main, feature/cpp-patterns-wasm]
+    branches: [main, feature/cpp-patterns-wasm, feature/integrate-cpp-ordering-core]
     paths: ["cpp/**","cpp-patterns.html","js/cpp-patterns-demo.js","tests/**","package.json",".github/workflows/build-cpp-wasm.yml"]
   pull_request:
     paths: ["cpp/**","cpp-patterns.html","js/cpp-patterns-demo.js","tests/**","package.json",".github/workflows/build-cpp-wasm.yml"]

@@ -97,4 +97,4 @@ The initial Emscripten build and Playwright browser smoke tests for all five pat
 Further production work includes moving persistence to a shared backend, adding staff authentication and authorization, delivery integration, and real payment processing. These are outside the current browser-local prototype.
 
 ## 12. Conclusion
-Cairo Bites retains its web-based GUI and now includes a C++17 implementation of all five required Design Patterns exposed to the browser through a WebAssembly interface. The dedicated C++ lab is the current implementation scope; full workflow migration and runtime testing remain outstanding.
+Cairo Bites retains its web-based GUI and uses a C++17/WebAssembly core for the five Design Patterns and selected live ordering/dashboard business operations. JavaScript continues to render the interface and persist prototype data in browser localStorage. The extended end-to-end browser suite is being verified on the integration branch.

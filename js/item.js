@@ -140,7 +140,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         try {
             const cppPrice = await window.CairoBitesCpp.decoratedPrice(item.price, selectedAddOns);
-            Object.defineProperty(customizedItem, 'price', { value: cppPrice, configurable: true, enumerable: true });
+            if (selectedAddOns.length) Object.defineProperty(customizedItem, 'price', { value: cppPrice, configurable: true, enumerable: true });
             order.addItem(customizedItem, qty);
         } catch (error) {
             order.showToast('C++ customization engine could not be loaded. Please refresh and try again.', 'error');

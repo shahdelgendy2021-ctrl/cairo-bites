@@ -16,7 +16,7 @@ Customers need a convenient way to browse a restaurant menu, customize meals, su
 ## 2. Application Overview
 Cairo Bites contains the original customer-facing website and restaurant dashboard, plus a C++17 Design Patterns Lab. The lab page (`cpp-patterns.html`) is a browser GUI. Its JavaScript adapter loads an Emscripten-generated WebAssembly module and calls functions implemented in C++.
 
-The original customer ordering, cart, and dashboard workflows remain implemented in JavaScript and use browser localStorage. The newly added C++/Wasm lab is a separate interactive demonstration of the five C++ patterns; it is not yet the underlying engine for the complete customer order lifecycle.
+The customer and dashboard pages load a shared JavaScript-to-WebAssembly bridge. Live workflows invoke C++ for decorated item pricing, input validation, cart-line and order-total calculations, payment strategy selection, order numbering, factory-based menu item creation, and order-status observer notifications. JavaScript remains responsible for DOM rendering and browser localStorage persistence.
 
 ## 3. Technology Stack
 - **GUI:** HTML5, CSS3, Vanilla JavaScript.

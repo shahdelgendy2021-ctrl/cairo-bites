@@ -1,5 +1,7 @@
 #include <emscripten/bind.h>
-#include <algorithm>\n#include <cctype>\n#include <cmath>
+#include <algorithm>
+#include <cctype>
+#include <cmath>
 #include <memory>
 #include <sstream>
 #include <string>
@@ -161,7 +163,8 @@ std::string notifyOrder(const std::string& id, const std::string& status) {
   OrderStatusSubject subject; return subject.setStatus(id, status);
 }
 int createOrder() { return RestaurantOrderManager::instance().createOrder(); }
-int orderCount() { return RestaurantOrderManager::instance().count(); }\n
+int orderCount() { return RestaurantOrderManager::instance().count(); }
+
 bool validateCustomerData(const std::string& name, const std::string& phone, const std::string& address) {
   const auto nonEmpty = [](const std::string& value) {
     return value.find_first_not_of(" \\t\\n\\r") != std::string::npos;
@@ -189,5 +192,9 @@ EMSCRIPTEN_BINDINGS(cairo_bites_patterns) {
   function("factoryCreate", &factoryCreate);
   function("notifyOrder", &notifyOrder);
   function("createOrder", &createOrder);
-  function("orderCount", &orderCount);\n  function("validateCustomerData", &validateCustomerData);\n  function("validateMenuItem", &validateMenuItem);\n  function("cartLineTotal", &cartLineTotal);\n  function("calculateOrderTotal", &calculateOrderTotal);
+  function("orderCount", &orderCount);
+  function("validateCustomerData", &validateCustomerData);
+  function("validateMenuItem", &validateMenuItem);
+  function("cartLineTotal", &cartLineTotal);
+  function("calculateOrderTotal", &calculateOrderTotal);
 }

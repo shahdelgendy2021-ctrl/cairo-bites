@@ -66,7 +66,12 @@ class CustomerOrderObserver {
 }
 class RestaurantDashboardObserver {
   update(order) {
-    window.dispatchEvent(new CustomEvent("cairoBites:orderStatusChanged", { detail: order }));
+    // Defer the dashboard refresh until the order manager has persisted
+    // the updated status; otherwise the observer can render stale localStorage.
+    const snapshot = { ...order };
+    setTimeout(() => window.dispatchEvent(
+      new CustomEvent("cairoBites:orderStatusChanged", { detail: snapshot })
+    ), 0);
   }
 }
 

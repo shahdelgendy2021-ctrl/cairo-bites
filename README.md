@@ -23,7 +23,7 @@ Cairo Bites is a responsive Egyptian food ordering website with a customer GUI, 
 The interactive web GUI is `cpp-patterns.html`; C++ source is `cpp/cairo_bites_patterns.cpp`; JavaScript-to-Wasm adapter is `js/cpp-patterns-demo.js`.
 
 ## Important scope
-The C++/Wasm lab calls all five C++ pattern implementations from a browser GUI. The existing customer menu, cart, checkout, and dashboard workflows still use their original JavaScript business logic and localStorage; they have **not yet been fully migrated** to C++. Generated `cpp/cairo_bites_patterns.js` and `.wasm` files must be built before the lab can run. Card and wallet are demo-only. localStorage is browser-specific; there is no cross-device synchronization or staff authentication.
+The browser app now loads the C++17/WebAssembly core on the menu, item, checkout, and restaurant dashboard pages. Live customer interactions call C++ for add-on pricing (Decorator), customer/menu validation, cart line and order totals, payment strategy selection, order sequence (Singleton), menu item creation (Factory Method), and order-status notifications (Observer). JavaScript still handles the DOM, browser localStorage persistence, and rendering. This is a C++ business-logic integration, not a C++ backend: orders and custom menu items remain local to the browser, there is no cross-device synchronization or staff authentication, and card/wallet payments are demo-only.
 
 ## Build C++ WebAssembly
 Install Emscripten SDK and CMake, then from the repository root:
@@ -42,6 +42,6 @@ Copy `build/cairo_bites_patterns.js` and `build/cairo_bites_patterns.wasm` into 
 - [UML Class Diagram](docs/uml-class-diagram.mmd)
 
 ## Verification
-C++ source and adapter are added, but Emscripten compilation and browser execution are not yet verified. Test module loading and all five patterns before claiming runtime success.
+The C++/Wasm build and initial five-pattern Playwright browser suite passed in GitHub Actions. The extended end-to-end suite for customized customer checkout and dashboard status updates is being run for the current integration branch. The post-merge asset publishing workflow has also successfully generated and committed the browser loader and Wasm binary.
 
 © Cairo Bites – Software Design Patterns Course Project.

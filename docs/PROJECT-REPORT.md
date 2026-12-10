@@ -16,7 +16,7 @@ Customers need a convenient way to browse a restaurant menu, customize meals, su
 ## 2. Application Overview
 Cairo Bites contains the original customer-facing website and restaurant dashboard, plus a C++17 Design Patterns Lab. The lab page (`cpp-patterns.html`) is a browser GUI. Its JavaScript adapter loads an Emscripten-generated WebAssembly module and calls functions implemented in C++.
 
-The original customer ordering, cart, and dashboard workflows remain implemented in JavaScript and use browser localStorage. The newly added C++/Wasm lab is a separate interactive demonstration of the five C++ patterns; it is not yet the underlying engine for the complete customer order lifecycle.
+The customer and dashboard pages load a shared JavaScript-to-WebAssembly bridge. Live workflows invoke C++ for decorated item pricing, input validation, cart-line and order-total calculations, payment strategy selection, order numbering, factory-based menu item creation, and order-status observer notifications. JavaScript remains responsible for DOM rendering and browser localStorage persistence.
 
 ## 3. Technology Stack
 - **GUI:** HTML5, CSS3, Vanilla JavaScript.
@@ -84,7 +84,7 @@ cmake --build build
 Copy the generated `build/cairo_bites_patterns.js` and `build/cairo_bites_patterns.wasm` into `cpp/`. Serve the repository through a local HTTP server (such as VS Code Live Server) and open `cpp-patterns.html`. Do not use the browser's `file://` protocol for the Wasm page.
 
 ## 10. Verification Plan and Status
-The source files and browser adapter have been added to the feature branch. The Emscripten compilation and interactive browser tests have **not yet been executed**. Before claiming successful execution, verify:
+The initial Emscripten build and Playwright browser smoke tests for all five patterns passed in GitHub Actions. The current integration branch extends those tests to the live customer checkout and dashboard flows; its end-to-end run is pending. The main branch post-merge publishing workflow successfully generated and committed the `.js` loader and `.wasm` binary. The extended suite verifies:
 1. The Emscripten build completes and generates both loader and Wasm binary.
 2. The browser loads the module without console or network errors.
 3. Decorator returns base price plus the selected add-on.
@@ -94,7 +94,7 @@ The source files and browser adapter have been added to the feature branch. The 
 7. Singleton increments the count through the same manager instance.
 
 ## 11. Future Work
-The next development phase should migrate the real customer ordering lifecycle and restaurant dashboard to call the C++/Wasm core, or expose the C++ core through a hosted backend. Production deployment, shared database storage, staff authentication, delivery integration, and real payment processing are separate future requirements.
+Further production work includes moving persistence to a shared backend, adding staff authentication and authorization, delivery integration, and real payment processing. These are outside the current browser-local prototype.
 
 ## 12. Conclusion
-Cairo Bites retains its web-based GUI and now includes a C++17 implementation of all five required Design Patterns exposed to the browser through a WebAssembly interface. The dedicated C++ lab is the current implementation scope; full workflow migration and runtime testing remain outstanding.
+Cairo Bites retains its web-based GUI and uses a C++17/WebAssembly core for the five Design Patterns and selected live ordering/dashboard business operations. JavaScript continues to render the interface and persist prototype data in browser localStorage. The extended end-to-end browser suite is being verified on the integration branch.

@@ -1,5 +1,7 @@
 #include <emscripten/bind.h>
 #include <algorithm>
+#include <cctype>
+#include <cmath>
 #include <memory>
 #include <sstream>
 #include <string>
@@ -162,6 +164,26 @@ std::string notifyOrder(const std::string& id, const std::string& status) {
 }
 int createOrder() { return RestaurantOrderManager::instance().createOrder(); }
 int orderCount() { return RestaurantOrderManager::instance().count(); }
+
+bool validateCustomerData(const std::string& name, const std::string& phone, const std::string& address) {
+  const auto nonEmpty = [](const std::string& value) {
+    return value.find_first_not_of(" \t\n\r") != std::string::npos;
+  };
+  const auto digits = std::count_if(phone.begin(), phone.end(), [](unsigned char c) { return std::isdigit(c); });
+  return nonEmpty(name) && nonEmpty(address) && digits >= 8;
+}
+bool validateMenuItem(const std::string& name, double price) {
+  return name.find_first_not_of(" \t\n\r") != std::string::npos && std::isfinite(price) && price > 0;
+}
+double cartLineTotal(double unitPrice, int quantity) {
+  if (!std::isfinite(unitPrice) || unitPrice < 0 || quantity < 0) return 0.0;
+  return unitPrice * quantity;
+}
+double calculateOrderTotal(double subtotal, double deliveryFee) {
+  if (!std::isfinite(subtotal) || !std::isfinite(deliveryFee) || subtotal < 0 || deliveryFee < 0) return 0.0;
+  return subtotal + deliveryFee;
+}
+
 }
 
 EMSCRIPTEN_BINDINGS(cairo_bites_patterns) {
@@ -171,4 +193,8 @@ EMSCRIPTEN_BINDINGS(cairo_bites_patterns) {
   function("notifyOrder", &notifyOrder);
   function("createOrder", &createOrder);
   function("orderCount", &orderCount);
+  function("validateCustomerData", &validateCustomerData);
+  function("validateMenuItem", &validateMenuItem);
+  function("cartLineTotal", &cartLineTotal);
+  function("calculateOrderTotal", &calculateOrderTotal);
 }

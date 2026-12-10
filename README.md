@@ -23,7 +23,7 @@ Cairo Bites is a responsive Egyptian food ordering website with a customer GUI, 
 The interactive web GUI is `cpp-patterns.html`; C++ source is `cpp/cairo_bites_patterns.cpp`; JavaScript-to-Wasm adapter is `js/cpp-patterns-demo.js`.
 
 ## Important scope
-The C++/Wasm lab calls all five C++ pattern implementations from a browser GUI. The existing customer menu, cart, checkout, and dashboard workflows still use their original JavaScript business logic and localStorage; they have **not yet been fully migrated** to C++. Generated `cpp/cairo_bites_patterns.js` and `.wasm` files must be built before the lab can run. Card and wallet are demo-only. localStorage is browser-specific; there is no cross-device synchronization or staff authentication.
+The browser app now loads the C++17/WebAssembly core on the menu, item, checkout, and restaurant dashboard pages. Live customer interactions call C++ for add-on pricing (Decorator), customer/menu validation, cart line and order totals, payment strategy selection, order sequence (Singleton), menu item creation (Factory Method), and order-status notifications (Observer). JavaScript still handles the DOM, browser localStorage persistence, and rendering. This is a C++ business-logic integration, not a C++ backend: orders and custom menu items remain local to the browser, there is no cross-device synchronization or staff authentication, and card/wallet payments are demo-only.
 
 ## Build C++ WebAssembly
 Install Emscripten SDK and CMake, then from the repository root:

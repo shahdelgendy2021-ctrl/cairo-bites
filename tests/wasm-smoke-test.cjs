@@ -61,10 +61,20 @@ const { chromium } = require("playwright");
   await page.goto("http://127.0.0.1:4173/admin.html");
   await page.waitForSelector("#adminOrders select[data-id]");
   await page.locator("#adminOrders select[data-id]").first().selectOption("Ready");
-  await page.waitForFunction(() => {
-    const orders = JSON.parse(localStorage.getItem("cairoBitesRestaurantOrders") || "[]");
-    return orders[0]?.status === "Ready";
-  });
+  try {
+    await page.waitForFunction(() => {
+      const orders = JSON.parse(localStorage.getItem("cairoBitesRestaurantOrders") || "[]");
+      return orders[0]?.status === "Ready";
+    }, { timeout: 8000 });
+  } catch (error) {
+    const diagnostic = await page.evaluate(() => ({
+      orders: JSON.parse(localStorage.getItem("cairoBitesRestaurantOrders") || "[]"),
+      selectedStatus: document.querySelector("#adminOrders select[data-id]")?.value,
+      dashboardText: document.querySelector("#adminOrders")?.innerText,
+      adminMessage: document.querySelector("#adminMessage")?.textContent
+    }));
+    throw new Error("Dashboard status update did not persist: " + JSON.stringify(diagnostic));
+  }
   if (await page.locator("#adminOrders").innerText().then(text => !text.includes("Ready"))) {
     failures.push("Dashboard Observer did not refresh the order status.");
   } else console.log("PASS dashboard status update through C++ Observer");

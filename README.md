@@ -42,6 +42,6 @@ Copy `build/cairo_bites_patterns.js` and `build/cairo_bites_patterns.wasm` into 
 - [UML Class Diagram](docs/uml-class-diagram.mmd)
 
 ## Verification
-C++ source and adapter are added, but Emscripten compilation and browser execution are not yet verified. Test module loading and all five patterns before claiming runtime success.
+The C++/Wasm build and initial five-pattern Playwright browser suite passed in GitHub Actions. The extended end-to-end suite for customized customer checkout and dashboard status updates is being run for the current integration branch. The post-merge asset publishing workflow has also successfully generated and committed the browser loader and Wasm binary.
 
 © Cairo Bites – Software Design Patterns Course Project.

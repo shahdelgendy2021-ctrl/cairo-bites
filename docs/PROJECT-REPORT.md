@@ -84,7 +84,7 @@ cmake --build build
 Copy the generated `build/cairo_bites_patterns.js` and `build/cairo_bites_patterns.wasm` into `cpp/`. Serve the repository through a local HTTP server (such as VS Code Live Server) and open `cpp-patterns.html`. Do not use the browser's `file://` protocol for the Wasm page.
 
 ## 10. Verification Plan and Status
-The source files and browser adapter have been added to the feature branch. The Emscripten compilation and interactive browser tests have **not yet been executed**. Before claiming successful execution, verify:
+The initial Emscripten build and Playwright browser smoke tests for all five patterns passed in GitHub Actions. The current integration branch extends those tests to the live customer checkout and dashboard flows; its end-to-end run is pending. The main branch post-merge publishing workflow successfully generated and committed the `.js` loader and `.wasm` binary. The extended suite verifies:
 1. The Emscripten build completes and generates both loader and Wasm binary.
 2. The browser loads the module without console or network errors.
 3. Decorator returns base price plus the selected add-on.

@@ -94,7 +94,7 @@ The initial Emscripten build and Playwright browser smoke tests for all five pat
 7. Singleton increments the count through the same manager instance.
 
 ## 11. Future Work
-The next development phase should migrate the real customer ordering lifecycle and restaurant dashboard to call the C++/Wasm core, or expose the C++ core through a hosted backend. Production deployment, shared database storage, staff authentication, delivery integration, and real payment processing are separate future requirements.
+Further production work includes moving persistence to a shared backend, adding staff authentication and authorization, delivery integration, and real payment processing. These are outside the current browser-local prototype.
 
 ## 12. Conclusion
 Cairo Bites retains its web-based GUI and now includes a C++17 implementation of all five required Design Patterns exposed to the browser through a WebAssembly interface. The dedicated C++ lab is the current implementation scope; full workflow migration and runtime testing remain outstanding.

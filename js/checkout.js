@@ -194,6 +194,7 @@ function initNavbarScroll() {
 
 // Initialize
 document.addEventListener('DOMContentLoaded', () => {
+    order.loadFromStorage();
     updateCartDisplay();
     order.updateCartBadge();
     initMobileMenu();

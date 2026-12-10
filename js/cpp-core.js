@@ -24,6 +24,10 @@
     notifyOrder: async (id, status) =>
       (await window.CairoBitesCppReady()).notifyOrder(id, status),
     createOrder: async () => (await window.CairoBitesCppReady()).createOrder(),
-    orderCount: async () => (await window.CairoBitesCppReady()).orderCount()
+    orderCount: async () => (await window.CairoBitesCppReady()).orderCount(),
+    decoratedPrice: async (basePrice, addOnIds) => {
+      const module = await window.CairoBitesCppReady();
+      return (addOnIds || []).reduce((price, id) => module.decoratedPrice(price, id), Number(basePrice));
+    }
   };
 })();

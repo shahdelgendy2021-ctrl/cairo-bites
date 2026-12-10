@@ -744,7 +744,7 @@ async function createWasm() {
   var HEAPU8;
   var AsciiToString = (ptr) => {
       var origPtr = ptr;
-      var useCache = ptr >= 65536 && ptr < 81169;
+      var useCache = ptr >= 65536 && ptr < 81345;
       if (useCache) {
         var rtn = AsciiToString_cache[origPtr];
         if (rtn != null) {
@@ -1032,6 +1032,20 @@ async function createWasm() {
   var arg0Wired = toArg0Wire(null, arg0);
   var arg1Wired = toArg1Wire(null, arg1);
   var rv = invoker(fn,arg0Wired,arg1Wired);
+  var ret = fromRetWire(rv);
+  return ret;
+  }
+  
+  },
+  'ftfn3': function anonymous(humanName,throwBindingError,invoker,fn,runDestructors,fromRetWire,toClassParamWire,toArg0Wire,toArg1Wire,toArg2Wire,checkArgCount,minArgs,maxArgs
+  ) {
+  if (arguments.length !== 13){ throw new Error(humanName + "Expected 13 closure arguments " + arguments.length + " given."); }
+  return function (arg0,arg1,arg2) {
+  checkArgCount(arguments.length, minArgs, maxArgs, humanName, throwBindingError);
+  var arg0Wired = toArg0Wire(null, arg0);
+  var arg1Wired = toArg1Wire(null, arg1);
+  var arg2Wired = toArg2Wire(null, arg2);
+  var rv = invoker(fn,arg0Wired,arg1Wired,arg2Wired);
   var ret = fromRetWire(rv);
   return ret;
   }
@@ -1449,7 +1463,7 @@ async function createWasm() {
   
       // Only cache full string reads (when maxBytesToRead is omitted).
       // We use `== null` here since its shorter than `=== undefined`
-      var useCache = maxBytesToRead == null && ptr >= 65536 && ptr < 81169;
+      var useCache = maxBytesToRead == null && ptr >= 65536 && ptr < 81345;
       if (useCache) {
         var rtn = UTF8ToString_cache[ptr];
         if (rtn != null) {

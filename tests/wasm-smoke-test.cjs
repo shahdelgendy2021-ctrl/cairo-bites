@@ -42,6 +42,7 @@ const { chromium } = require("playwright");
   await page.waitForSelector("#addOrderBtn");
   await page.locator("#addOnOptions input[value=" + '"cheese"' + "]").check();
   await page.locator("#addOrderBtn").click();
+  await page.waitForFunction(() => JSON.parse(localStorage.getItem("cairoBitesCart") || "[]").length === 1);
   await page.goto("http://127.0.0.1:4173/checkout.html");
   await page.locator("#customerName").fill("Test Customer");
   await page.locator("#customerPhone").fill("01012345678");

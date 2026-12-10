@@ -1,0 +1,1 @@
+{"name":"cairo-bites-wasm-smoke-tests","private":true,"scripts":{"test:wasm":"node tests/wasm-smoke-test.cjs"},"devDependencies":{"playwright":"^1.57.0"}}

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cairo Bites | C++ Design Patterns Lab</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+.cpp-lab{max-width:850px;margin:110px auto 60px;padding:28px;background:#fff;border-radius:18px;box-shadow:0 10px 35px #0001}
+.cpp-lab h1{margin-bottom:8px}.cpp-lab form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+.cpp-lab label{display:flex;flex-direction:column;gap:6px;font-weight:600}.cpp-lab input,.cpp-lab select{padding:12px;border:1px solid #ddd;border-radius:8px}
+.cpp-lab button{grid-column:1/-1;padding:13px;border:0;border-radius:8px;cursor:pointer}
+.cpp-output{white-space:pre-wrap;background:#17202a;color:#eaf2f8;padding:18px;border-radius:10px;margin-top:20px;min-height:60px}
+.cpp-status{font-size:.9rem;color:#666;margin-top:8px}
+@media(max-width:600px){.cpp-lab form{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="navbar"><div class="nav-container"><a class="logo" href="index.html"><i class="fas fa-utensils"></i><span>Cairo Bites</span></a><nav class="nav-menu"><a class="nav-btn" href="index.html">Home</a><a class="nav-btn" href="menu.html">Menu</a><a class="nav-btn" href="checkout.html">Cart</a><a class="nav-btn" href="admin.html">Restaurant</a></nav></div></header>
+<main class="cpp-lab">
+<h1>C++ Design Patterns Lab</h1>
+<p>Interactive browser GUI powered by the Cairo Bites C++17 implementation compiled to WebAssembly.</p>
+<p class="cpp-status" id="cppStatus">Checking WebAssembly module…</p>
+<form id="cppPatternForm">
+<label>Pattern<select name="pattern"><option value="decorator">Decorator – customize a menu item</option><option value="strategy">Strategy – select payment behavior</option><option value="factory">Factory Method – create menu item</option><option value="observer">Observer – notify order listeners</option><option value="singleton">Singleton – register an order</option></select></label>
+<label>Base price (Decorator)<input name="basePrice" type="number" min="0" step="0.01" value="100"></label>
+<label>Add-on (Decorator)<select name="addon"><option value="cheese">Extra Cheese (+20 EGP)</option><option value="sauce">Extra Sauce (+10 EGP)</option><option value="toppings">Extra Toppings (+15 EGP)</option><option value="none">No add-on</option></select></label>
+<label>Payment method (Strategy)<select name="payment"><option value="cash">Cash</option><option value="card">Card demo</option><option value="wallet">Wallet demo</option></select></label>
+<label>Payment amount (EGP)<input name="amount" type="number" min="0" step="0.01" value="115"></label>
+<label>Menu item type (Factory)<select name="itemType"><option value="food">Food</option><option value="drink">Drink</option></select></label>
+<label>Item name (Factory)<input name="itemName" value="Koshari"></label>
+<label>Item price (EGP)<input name="itemPrice" type="number" min="0" step="0.01" value="85"></label>
+<label>Category (Factory)<input name="category" value="mainDishes"></label>
+<label>Order ID (Observer)<input name="orderId" value="CB-DEMO-001"></label>
+<label>New status (Observer)<select name="orderStatus"><option>Preparing</option><option>Ready</option><option>Delivered</option><option>Cancelled</option></select></label>
+<button class="btn-primary" type="submit">Run C++ Pattern</button>
+</form>
+<output class="cpp-output" id="cppOutput">Results from the C++ WebAssembly module will appear here.</output>
+<p><small>Card and wallet are demonstrations only. This lab demonstrates the C++ pattern core; the existing customer ordering pages remain available from the navigation.</small></p>
+</main>
+<script src="cpp/cairo_bites_patterns.js"></script>
+<script src="js/cpp-patterns-demo.js"></script>
+</body></html>

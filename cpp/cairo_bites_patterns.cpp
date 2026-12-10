@@ -167,13 +167,13 @@ int orderCount() { return RestaurantOrderManager::instance().count(); }
 
 bool validateCustomerData(const std::string& name, const std::string& phone, const std::string& address) {
   const auto nonEmpty = [](const std::string& value) {
-    return value.find_first_not_of(" \\t\\n\\r") != std::string::npos;
+    return value.find_first_not_of(" \t\n\r") != std::string::npos;
   };
   const auto digits = std::count_if(phone.begin(), phone.end(), [](unsigned char c) { return std::isdigit(c); });
   return nonEmpty(name) && nonEmpty(address) && digits >= 8;
 }
 bool validateMenuItem(const std::string& name, double price) {
-  return name.find_first_not_of(" \\t\\n\\r") != std::string::npos && std::isfinite(price) && price > 0;
+  return name.find_first_not_of(" \t\n\r") != std::string::npos && std::isfinite(price) && price > 0;
 }
 double cartLineTotal(double unitPrice, int quantity) {
   if (!std::isfinite(unitPrice) || unitPrice < 0 || quantity < 0) return 0.0;

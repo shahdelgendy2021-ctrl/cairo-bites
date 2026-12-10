@@ -5,6 +5,10 @@ on:
     paths: ["cpp/**","cpp-patterns.html","js/cpp-patterns-demo.js","tests/**","package.json",".github/workflows/build-cpp-wasm.yml"]
   pull_request:
     paths: ["cpp/**","cpp-patterns.html","js/cpp-patterns-demo.js","tests/**","package.json",".github/workflows/build-cpp-wasm.yml"]
+concurrency:
+  group: build-wasm-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build-and-browser-test:
     runs-on: ubuntu-latest

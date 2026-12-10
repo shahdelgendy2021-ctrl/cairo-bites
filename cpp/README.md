@@ -25,4 +25,4 @@ Open the repository through a local HTTP server (for example VS Code Live Server
 
 ## Important scope note
 
-The C++/Wasm lab is an interactive demonstration of the five C++ pattern implementations. The existing legacy customer pages still contain their original JavaScript business logic; they are not yet fully migrated to call this C++ module. The GUI is web-based, while the pattern implementations in this lab are C++17. A complete production migration would route the live cart, checkout, and dashboard workflows through the C++ module or a C++ backend.
+The live menu-item customization, checkout calculations and validation, payment strategy selection, Singleton order numbering, dashboard menu-item factory, and order-status observer now call the C++/Wasm core through `js/cpp-core.js`. JavaScript continues to own the browser UI, localStorage persistence, and DOM rendering. This is not a server-side C++ backend: data remains browser-local, and there is no multi-user synchronization or authentication. Card and wallet remain demo-only.

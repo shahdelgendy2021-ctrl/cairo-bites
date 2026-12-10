@@ -69,3 +69,22 @@ CppWasmModule ..> PaymentStrategy : Strategy
 CppWasmModule ..> OrderStatusSubject : Observer
 CppWasmModule ..> MenuItemCreator : Factory Method
 CppWasmModule ..> RestaurantOrderManager : Singleton
+
+
+class CustomerMenuGUI
+class ItemCustomizationGUI
+class CheckoutGUI
+class RestaurantDashboardGUI
+class CppCoreBridge
+class LocalStorageRepository
+CustomerMenuGUI --> ItemCustomizationGUI : customize meal
+ItemCustomizationGUI --> CppCoreBridge : Decorator pricing
+CheckoutGUI --> CppCoreBridge : validation and totals
+CheckoutGUI --> CppCoreBridge : Strategy payment
+CheckoutGUI --> CppCoreBridge : Singleton order sequence
+RestaurantDashboardGUI --> CppCoreBridge : Factory Method and Observer
+CppCoreBridge --> CppWasmModule : calls exported C++ functions
+CustomerMenuGUI --> LocalStorageRepository : cart/menu persistence
+CheckoutGUI --> LocalStorageRepository : order persistence
+RestaurantDashboardGUI --> LocalStorageRepository : read/update orders
+note for LocalStorageRepository "Browser-local prototype storage; no shared backend"

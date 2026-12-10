@@ -22,6 +22,8 @@
     factoryCreate: async (type, name, price, category) =>
       (await window.CairoBitesCppReady()).factoryCreate(type, name, Number(price), category || ""),
     notifyOrder: async (id, status) =>
-      (await window.CairoBitesCppReady()).notifyOrder(id, status)
+      (await window.CairoBitesCppReady()).notifyOrder(id, status),
+    createOrder: async () => (await window.CairoBitesCppReady()).createOrder(),
+    orderCount: async () => (await window.CairoBitesCppReady()).orderCount()
   };
 })();

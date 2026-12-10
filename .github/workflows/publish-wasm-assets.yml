@@ -33,12 +33,12 @@ jobs:
           cmake --build cpp/build --parallel
       - name: Publish generated browser assets
         run: |
-          cp cpp/build/cairo_bites_patterns.js cpp/cairo_bites_patterns.js
-          cp cpp/build/cairo_bites_patterns.wasm cpp/cairo_bites_patterns.wasm
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git fetch origin "$GITHUB_REF_NAME"
           git rebase "origin/$GITHUB_REF_NAME"
+          cp cpp/build/cairo_bites_patterns.js cpp/cairo_bites_patterns.js
+          cp cpp/build/cairo_bites_patterns.wasm cpp/cairo_bites_patterns.wasm
           git add cpp/cairo_bites_patterns.js cpp/cairo_bites_patterns.wasm
           if git diff --cached --quiet; then
             echo "WebAssembly assets are already up to date."

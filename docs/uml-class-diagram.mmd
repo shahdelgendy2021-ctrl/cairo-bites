@@ -4,24 +4,6 @@ class FoodItem
 class DrinkItem
 MenuItem <|-- FoodItem
 MenuItem <|-- DrinkItem
-class MenuItemDecorator
-class AddOnDecorator
-MenuItemDecorator o-- MenuItem
-MenuItemDecorator <|-- AddOnDecorator
-class PaymentStrategy
-class CashPaymentStrategy
-class CardDemoPaymentStrategy
-class WalletDemoPaymentStrategy
-class PaymentProcessor
-PaymentStrategy <|-- CashPaymentStrategy
-PaymentStrategy <|-- CardDemoPaymentStrategy
-PaymentStrategy <|-- WalletDemoPaymentStrategy
-PaymentProcessor o-- PaymentStrategy
-class OrderStatusSubject
-class CustomerOrderObserver
-class RestaurantDashboardObserver
-OrderStatusSubject o-- CustomerOrderObserver
-OrderStatusSubject o-- RestaurantDashboardObserver
 class MenuItemCreator
 class FoodItemCreator
 class DrinkItemCreator
@@ -29,16 +11,61 @@ MenuItemCreator <|-- FoodItemCreator
 MenuItemCreator <|-- DrinkItemCreator
 FoodItemCreator ..> FoodItem : creates
 DrinkItemCreator ..> DrinkItem : creates
-class RestaurantOrderManager
-RestaurantOrderManager ..> OrderStatusSubject : creates
+
+class MenuItemComponent {
+  +price()
+  +description()
+}
+class BaseMenuComponent
+class AddOnDecorator {
+  -item
+  -addon
+  -addonPrice
+  +price()
+  +description()
+}
+MenuItemComponent <|-- BaseMenuComponent
+MenuItemComponent <|-- AddOnDecorator
+AddOnDecorator o-- MenuItemComponent : wraps
+
+class PaymentStrategy {
+  +pay(amount)
+}
+class CashPayment
+class CardDemoPayment
+class WalletDemoPayment
+PaymentStrategy <|-- CashPayment
+PaymentStrategy <|-- CardDemoPayment
+PaymentStrategy <|-- WalletDemoPayment
+
+class OrderObserver {
+  +update(orderId,status)
+}
+class CustomerObserver
+class DashboardObserver
+OrderObserver <|-- CustomerObserver
+OrderObserver <|-- DashboardObserver
+class OrderStatusSubject {
+  -observers
+  +setStatus(orderId,status)
+}
+OrderStatusSubject o-- OrderObserver : notifies
 
 class RestaurantOrderManager {
-  +getInstance()
-  +createOrder(data)
-  +getOrders()
-  +updateStatus(id, status)
+  -orderCount
+  -instance
+  +instance()
+  +createOrder()
+  +count()
 }
-RestaurantOrderManager ..> OrderStatusSubject : creates
-RestaurantDashboardObserver ..> RestaurantDashboard : dispatches browser event
-class RestaurantDashboard
-RestaurantDashboard ..> RestaurantOrderManager : reads and updates
+
+class CppPatternsDemoGUI
+class JavaScriptWasmAdapter
+class CppWasmModule
+CppPatternsDemoGUI --> JavaScriptWasmAdapter : user actions
+JavaScriptWasmAdapter --> CppWasmModule : exported functions
+CppWasmModule ..> MenuItemComponent : Decorator
+CppWasmModule ..> PaymentStrategy : Strategy
+CppWasmModule ..> OrderStatusSubject : Observer
+CppWasmModule ..> MenuItemCreator : Factory Method
+CppWasmModule ..> RestaurantOrderManager : Singleton

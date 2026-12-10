@@ -1,16 +1,12 @@
-name: Build C++ WebAssembly Patterns
+name: Build and Browser-Test C++ WebAssembly Patterns
 on:
   push:
     branches: [main, feature/cpp-patterns-wasm]
-    paths:
-      - "cpp/**"
-      - ".github/workflows/build-cpp-wasm.yml"
+    paths: ["cpp/**","cpp-patterns.html","js/cpp-patterns-demo.js","tests/**","package.json",".github/workflows/build-cpp-wasm.yml"]
   pull_request:
-    paths:
-      - "cpp/**"
-      - ".github/workflows/build-cpp-wasm.yml"
+    paths: ["cpp/**","cpp-patterns.html","js/cpp-patterns-demo.js","tests/**","package.json",".github/workflows/build-cpp-wasm.yml"]
 jobs:
-  build:
+  build-and-browser-test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -18,14 +14,29 @@ jobs:
         with:
           version: latest
           actions-cache-folder: "emsdk-cache"
-      - name: Configure
+      - name: Configure C++ WebAssembly
         run: emcmake cmake -S cpp -B cpp/build
-      - name: Build
+      - name: Build C++ WebAssembly
         run: cmake --build cpp/build --parallel
+      - name: Stage browser module
+        run: |
+          cp cpp/build/cairo_bites_patterns.js cpp/cairo_bites_patterns.js
+          cp cpp/build/cairo_bites_patterns.wasm cpp/cairo_bites_patterns.wasm
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install browser test dependencies
+        run: npm install
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Start local web server
+        run: python3 -m http.server 4173 > /tmp/cairo-bites-server.log 2>&1 &
+      - name: Run C++ pattern browser tests
+        run: npm run test:wasm
       - name: Upload WebAssembly build
         uses: actions/upload-artifact@v4
         with:
           name: cairo-bites-cpp-wasm
           path: |
-            cpp/build/cairo_bites_patterns.js
-            cpp/build/cairo_bites_patterns.wasm
+            cpp/cairo_bites_patterns.js
+            cpp/cairo_bites_patterns.wasm

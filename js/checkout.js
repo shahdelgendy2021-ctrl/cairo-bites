@@ -61,7 +61,7 @@ function updateCartDisplay() {
 // Checkout button handler
 const checkoutBtn = document.querySelector('#checkoutBtn');
 if (checkoutBtn) {
-    checkoutBtn.addEventListener('click', () => {
+    checkoutBtn.addEventListener('click', async () => {
         const items = order.getItems();
         
         if (items.length === 0) {
@@ -77,6 +77,8 @@ if (checkoutBtn) {
             return;
         }
 
+        try { await window.CairoBitesCpp.ready(); } catch (error) { order.showToast('C++ order engine could not be loaded. Please refresh and try again.', 'error'); return; }
+
         const formData = new FormData(form);
         const customerData = {
             name: formData.get('name'),
@@ -86,19 +88,21 @@ if (checkoutBtn) {
             instructions: formData.get('instructions')
         };
 
-        const subtotal = order.calculateTotal();
-        const delivery = 15;
-        const total = subtotal + delivery;
-        const itemCount = order.getItemCount();
-        const paymentMethod = document.querySelector("#paymentMethod")?.value || "cash";
-        const paymentProcessor = new CairoBitesPatterns.PaymentProcessor(
-            CairoBitesPatterns.createPaymentStrategy(paymentMethod)
-        );
-        const paymentResult = paymentProcessor.checkout(total);
-        if (!paymentResult.success) {
-            order.showToast("Payment could not be completed.", "error");
+        const validCustomer = await window.CairoBitesCpp.validateCustomer(customerData.name, customerData.phone, customerData.address);
+        if (!validCustomer) {
+            order.showToast('Please enter a valid name, phone number (at least 8 digits), and address.', 'error');
             return;
         }
+        const lineTotals = await Promise.all(items.map(cartItem =>
+            window.CairoBitesCpp.lineTotal(cartItem.item.price, cartItem.quantity)
+        ));
+        const subtotal = lineTotals.reduce((sum, value) => sum + value, 0);
+        const delivery = 15;
+        const total = await window.CairoBitesCpp.orderTotal(subtotal, delivery);
+        const paymentMethod = document.querySelector("#paymentMethod")?.value || "cash";
+        const paymentMessage = await window.CairoBitesCpp.payment(paymentMethod, total);
+        const paymentLabels = { cash: "Cash on Delivery", card: "Card (Demo)", wallet: "Mobile Wallet (Demo)" };
+        const paymentResult = { success: true, method: paymentLabels[paymentMethod] || paymentLabels.cash, message: paymentMessage };
         const manager = CairoBitesPatterns.RestaurantOrderManager.getInstance();
         const savedOrder = manager.createOrder({
             customer: customerData,
@@ -106,7 +110,7 @@ if (checkoutBtn) {
                 name: cartItem.item.name,
                 quantity: cartItem.quantity,
                 unitPrice: cartItem.item.price,
-                total: cartItem.getTotalPrice()
+                total: lineTotals[items.indexOf(cartItem)]
             })),
             subtotal, deliveryFee: delivery, total,
             paymentMethod: paymentResult.method

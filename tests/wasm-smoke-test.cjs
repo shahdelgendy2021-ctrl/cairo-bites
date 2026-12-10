@@ -35,6 +35,37 @@ const { chromium } = require("playwright");
     else console.log("PASS "+name);
   }
   if(failures.length){console.error(failures.join("\n"));await browser.close();process.exit(1);}
+  // Customer workflow integration: C++ Decorator, checkout validation/calculations,
+  // Strategy payment, Singleton order registration, and dashboard Observer.
+  page.on("dialog", dialog => dialog.accept());
+  await page.goto("http://127.0.0.1:4173/menu.html");
+  await page.waitForSelector(".menu-card .add-order-btn");
+  await page.locator(".menu-card .add-order-btn").first().click();
+  await page.goto("http://127.0.0.1:4173/checkout.html");
+  await page.locator("#customerName").fill("Test Customer");
+  await page.locator("#customerPhone").fill("01012345678");
+  await page.locator("#customerAddress").fill("Cairo, Egypt");
+  await page.locator("#checkoutBtn").click();
+  await page.waitForFunction(() => {
+    const orders = JSON.parse(localStorage.getItem("cairoBitesRestaurantOrders") || "[]");
+    return orders.length === 1;
+  });
+  const savedOrders = await page.evaluate(() => JSON.parse(localStorage.getItem("cairoBitesRestaurantOrders") || "[]"));
+  if (!savedOrders[0].cppOrderNumber || savedOrders[0].paymentMethod !== "Cash on Delivery") {
+    failures.push("Customer checkout did not persist the C++ singleton/payment result.");
+  } else console.log("PASS customer checkout through C++ core");
+
+  await page.goto("http://127.0.0.1:4173/admin.html");
+  await page.waitForSelector("#adminOrders select[data-id]");
+  await page.locator("#adminOrders select[data-id]").first().selectOption("Ready");
+  await page.waitForFunction(() => {
+    const orders = JSON.parse(localStorage.getItem("cairoBitesRestaurantOrders") || "[]");
+    return orders[0]?.status === "Ready";
+  });
+  if (await page.locator("#adminOrders").innerText().then(text => !text.includes("Ready"))) {
+    failures.push("Dashboard Observer did not refresh the order status.");
+  } else console.log("PASS dashboard status update through C++ Observer");
+
   console.log("All C++ WebAssembly browser smoke tests passed.");
   await browser.close();
 })().catch(error=>{console.error(error);process.exit(1);});

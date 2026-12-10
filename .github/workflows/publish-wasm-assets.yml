@@ -2,7 +2,7 @@ name: Publish C++ WebAssembly assets
 
 on:
   push:
-    branches: [main]
+    branches: [main, feature/integrate-cpp-ordering-core]
     paths:
       - "cpp/**"
       - ".github/workflows/publish-wasm-assets.yml"

@@ -104,7 +104,9 @@ if (checkoutBtn) {
         const paymentLabels = { cash: "Cash on Delivery", card: "Card (Demo)", wallet: "Mobile Wallet (Demo)" };
         const paymentResult = { success: true, method: paymentLabels[paymentMethod] || paymentLabels.cash, message: paymentMessage };
         const manager = CairoBitesPatterns.RestaurantOrderManager.getInstance();
+        const cppOrderNumber = await window.CairoBitesCpp.createOrder();
         const savedOrder = manager.createOrder({
+            cppOrderNumber,
             customer: customerData,
             items: items.map(cartItem => ({
                 name: cartItem.item.name,

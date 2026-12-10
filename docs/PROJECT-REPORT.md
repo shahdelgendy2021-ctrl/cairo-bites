@@ -10,57 +10,91 @@
 | Nancy Mohammed | 192200204 |
 | Shahd Ismail | 192300203 |
 
-### 1. Problem Description
-Customers need a convenient way to browse a restaurant menu, customize meals, submit delivery details, and follow an order. Restaurant staff need a way to review incoming orders and update preparation status. The original Cairo Bites application mainly supported menu browsing and a browser-based cart; this project extends it with order tracking and a basic restaurant dashboard.
+## 1. Problem Description
+Customers need a convenient way to browse a restaurant menu, customize meals, submit delivery details, and follow an order. Restaurant staff need a way to review orders and update preparation status. Cairo Bites provides a web-based GUI for an Egyptian restaurant ordering prototype and a separate interactive lab for demonstrating the course Design Patterns in C++.
 
-### 2. Application Overview
-Cairo Bites is a browser-based ordering and restaurant-management prototype for Egyptian cuisine. Customers browse categories, inspect item details, add items to a cart, select optional add-ons, provide delivery details, and choose a payment demonstration. Restaurant staff can view locally stored orders, update statuses, and create custom food/drink items. Custom items are loaded into the customer menu on page load in the same browser. Data is stored in the browser's localStorage; this is a front-end prototype, not a shared production backend.
+## 2. Application Overview
+Cairo Bites contains the original customer-facing website and restaurant dashboard, plus a C++17 Design Patterns Lab. The lab page (`cpp-patterns.html`) is a browser GUI. Its JavaScript adapter loads an Emscripten-generated WebAssembly module and calls functions implemented in C++.
 
-### 3. Selected Design Patterns
-- **Decorator:** MenuItemDecorator and AddOnDecorator wrap a menu item and add options such as extra cheese, sauce, or toppings while retaining the wrapped item's interface.
-- **Strategy:** PaymentStrategy defines a payment operation. CashPaymentStrategy, CardDemoPaymentStrategy, and WalletDemoPaymentStrategy provide interchangeable payment behaviors selected by PaymentProcessor.
-- **Observer:** OrderStatusSubject manages observers and notifies them when an order status changes. CustomerOrderObserver stores the latest customer-facing status; RestaurantDashboardObserver emits an event for dashboard listeners.
-- **Factory Method:** MenuItemCreator declares createItem; FoodItemCreator and DrinkItemCreator instantiate the corresponding concrete menu item classes.
-- **Singleton:** RestaurantOrderManager.getInstance() provides one shared manager instance for the restaurant order collection in the current browser runtime.
+The original customer ordering, cart, and dashboard workflows remain implemented in JavaScript and use browser localStorage. The newly added C++/Wasm lab is a separate interactive demonstration of the five C++ patterns; it is not yet the underlying engine for the complete customer order lifecycle.
 
-### 4. Design Problems Addressed
-Decorator avoids creating a separate subclass for every meal/add-on combination. Strategy keeps payment behavior separate from checkout and makes payment methods interchangeable. Observer avoids coupling the order-status workflow to each recipient of updates. Factory Method separates menu-product creation from the code requesting the product. Singleton centralizes access to the local order collection in one browser runtime.
+## 3. Technology Stack
+- **GUI:** HTML5, CSS3, Vanilla JavaScript.
+- **C++ implementation:** C++17.
+- **Browser execution:** WebAssembly generated with Emscripten.
+- **Build system:** CMake with the Emscripten toolchain.
+- **Legacy prototype persistence:** browser localStorage.
 
-### 5. Pattern Components and Roles
-| Pattern | Component | Responsibility |
-|---|---|---|
-| Decorator | MenuItemDecorator | Holds and delegates to the wrapped menu item |
-| Decorator | AddOnDecorator | Adds an add-on and its price |
-| Strategy | PaymentStrategy | Common payment operation |
-| Strategy | CashPaymentStrategy, CardDemoPaymentStrategy, WalletDemoPaymentStrategy | Concrete payment behaviors |
-| Strategy | PaymentProcessor | Uses the selected payment strategy |
-| Observer | OrderStatusSubject | Owns order status and manages observers |
-| Observer | CustomerOrderObserver, RestaurantDashboardObserver | React to status changes |
-| Factory Method | MenuItemCreator | Declares the factory method |
-| Factory Method | FoodItemCreator, DrinkItemCreator | Create concrete menu products |
-| Singleton | RestaurantOrderManager | Single access point for locally stored orders |
+## 4. C++ Design Patterns
+### 4.1 Decorator
+**Classes:** `MenuItemComponent`, `BaseMenuComponent`, and `AddOnDecorator`.
+The component interface defines price and description operations. The concrete base component represents a menu item. The decorator owns another component and adds an extra name and price without changing the wrapped component's interface. The browser lab demonstrates extra cheese (+20 EGP), extra sauce (+10 EGP), and extra toppings (+15 EGP).
 
-### 6. UML Class Diagram
-See docs/uml-class-diagram.mmd.
+### 4.2 Strategy
+**Classes:** `PaymentStrategy`, `CashPayment`, `CardDemoPayment`, and `WalletDemoPayment`.
+The strategy interface defines the payment operation. Concrete strategies implement cash-on-delivery, card-demo, and wallet-demo behavior. The C++ function selects the appropriate strategy and invokes it. Card and wallet modes are simulations only; no real charge or transfer is made.
 
-### 7. Implementation
-The application uses HTML5, CSS3, and vanilla JavaScript ES6 classes. Pattern implementations are in js/design-patterns.js; the restaurant dashboard is admin.html and js/admin.js. Existing menu/cart classes remain in js/classes.js. Card and wallet options are simulations only: no real charge or transfer is processed.
+### 4.3 Observer
+**Classes:** `OrderObserver`, `CustomerObserver`, `DashboardObserver`, and `OrderStatusSubject`.
+The subject maintains observer objects. When a status update is requested, it notifies both customer and restaurant-dashboard observers. Each observer returns its own notification message, demonstrating loose coupling between the subject and its listeners.
 
-### 8. Component Interaction
-1. The customer chooses a menu item and optional add-ons. AddOnDecorator wraps the base item and calculates the combined price.
-2. During checkout, PaymentProcessor receives a concrete strategy based on the selected method and invokes its pay operation.
-3. After successful demo checkout, RestaurantOrderManager creates and stores an order.
-4. Restaurant staff open the dashboard and change the order status.
-5. OrderStatusSubject updates the status and notifies its registered observers. The dashboard listens for the status-change event and refreshes; a storage listener also refreshes it when an order is created or changed in another tab of the same browser.
+### 4.4 Factory Method
+**Classes:** `MenuItem`, `FoodItem`, `DrinkItem`, `MenuItemCreator`, `FoodItemCreator`, and `DrinkItemCreator`.
+The creator abstraction declares object creation. Concrete creators instantiate the corresponding food or drink product. The browser lab accepts a product type and displays the created product's type, name, price, and category.
 
-### 9. Benefits
-The patterns isolate changing behaviors from stable workflows, reduce conditional logic and subclass combinations, and make it easier to add payment methods, menu add-ons, product types, or status listeners. This supports lower coupling and higher cohesion than placing all responsibilities in page scripts.
+### 4.5 Singleton
+**Class:** `RestaurantOrderManager`.
+The constructor is private, copying is disabled, and the static `instance()` method returns a function-local static object. The lab calls this manager to register demo orders and display the instance's order count.
 
-### 10. Limitations and Future Work
-localStorage is browser-specific: the dashboard can refresh across tabs in the same browser, but it does not synchronize orders between different devices or different users. Custom menu items are also browser-local. There is no staff authentication or authorization, and card/wallet options are simulations only. Real multi-user order management, shared inventory, secure staff access, delivery integration, and payment processing require a backend, database, and external services.
+## 5. Component Interaction
+1. The user opens the web-based C++ Patterns Lab.
+2. The JavaScript adapter loads the Emscripten-generated module.
+3. The user selects one of the five patterns and enters sample values.
+4. JavaScript calls the exported C++ function through the WebAssembly module.
+5. The C++ implementation executes the selected pattern and returns a result.
+6. The browser GUI displays that result.
 
-### 11. Verification and Manual Test Plan
-The source code was reviewed for script dependencies, pattern wiring, and the customer-to-dashboard data flow. A full interactive browser test has not been executed as part of this repository review. Before submission, manually verify: (1) add a base meal and a customized version and confirm they remain separate cart lines; (2) change quantities and confirm subtotal plus the 15 EGP delivery fee; (3) place a cash order and confirm it appears in the dashboard; (4) repeat with card and wallet demo methods and confirm the interface clearly states no real payment occurs; (5) update an order through Preparing, Ready, and Delivered and confirm the Observer event refreshes the dashboard and latest-status record; (6) open checkout and dashboard in separate tabs of the same browser and confirm storage changes refresh the dashboard; (7) create a food item and a drink item in the dashboard and confirm each appears in the matching customer-menu category after reloading; (8) try invalid item names/prices and confirm invalid entries are rejected; and (9) reload pages to confirm cart and orders persist in the same browser.
+This is a browser-to-C++ call path for the pattern lab. The existing customer checkout flow still uses the legacy JavaScript implementation.
 
-### 12. Conclusion
-Cairo Bites demonstrates a customer ordering flow and a basic restaurant dashboard while applying five course design patterns to practical problems in the application.
+## 6. Architecture and Source Files
+- `cpp/cairo_bites_patterns.cpp` – C++17 classes and exported pattern functions.
+- `cpp/CMakeLists.txt` – Emscripten/CMake build configuration.
+- `js/cpp-patterns-demo.js` – JavaScript-to-Wasm adapter for the GUI.
+- `cpp-patterns.html` – Interactive web GUI for the C++ patterns.
+- `js/design-patterns.js` – Original JavaScript pattern implementation used by the existing customer website.
+- `docs/uml-class-diagram.mmd` – Pattern class relationships.
+
+## 7. Benefits
+The C++ implementation demonstrates polymorphism and composition through Decorator, interchangeable algorithms through Strategy, event notification through Observer, encapsulated object creation through Factory Method, and a single shared manager through Singleton. WebAssembly allows the browser GUI to invoke compiled C++ without replacing the existing web interface.
+
+## 8. Limitations and Scope
+- The C++ patterns are currently exposed through a dedicated interactive lab, not yet integrated into the live menu, cart, checkout, and dashboard business workflows.
+- The generated `cairo_bites_patterns.js` and `.wasm` build outputs are not committed. Emscripten must be installed and the build instructions completed before the lab runs.
+- The original customer workflow continues to use JavaScript and localStorage. Orders and custom menu items are browser-local and are not synchronized between devices or users.
+- There is no staff authentication or authorization.
+- Card and wallet payments are demonstrations only.
+
+## 9. Build and Run
+Install Emscripten SDK and CMake. From the repository root:
+```bash
+cd cpp
+emcmake cmake -S . -B build
+cmake --build build
+```
+Copy the generated `build/cairo_bites_patterns.js` and `build/cairo_bites_patterns.wasm` into `cpp/`. Serve the repository through a local HTTP server (such as VS Code Live Server) and open `cpp-patterns.html`. Do not use the browser's `file://` protocol for the Wasm page.
+
+## 10. Verification Plan and Status
+The source files and browser adapter have been added to the feature branch. The Emscripten compilation and interactive browser tests have **not yet been executed**. Before claiming successful execution, verify:
+1. The Emscripten build completes and generates both loader and Wasm binary.
+2. The browser loads the module without console or network errors.
+3. Decorator returns base price plus the selected add-on.
+4. Strategy displays the selected cash/card-demo/wallet-demo behavior.
+5. Factory Method creates the requested food or drink type.
+6. Observer returns notifications for both registered observers.
+7. Singleton increments the count through the same manager instance.
+
+## 11. Future Work
+The next development phase should migrate the real customer ordering lifecycle and restaurant dashboard to call the C++/Wasm core, or expose the C++ core through a hosted backend. Production deployment, shared database storage, staff authentication, delivery integration, and real payment processing are separate future requirements.
+
+## 12. Conclusion
+Cairo Bites retains its web-based GUI and now includes a C++17 implementation of all five required Design Patterns exposed to the browser through a WebAssembly interface. The dedicated C++ lab is the current implementation scope; full workflow migration and runtime testing remain outstanding.

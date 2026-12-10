@@ -9,12 +9,12 @@ document.addEventListener("DOMContentLoaded", () => {
   const orders = manager.getOrders();
   if (!orders.length) { container.innerHTML = "<p>No orders yet. Place an order from the customer menu first.</p>"; return; }
   container.innerHTML = orders.map(o => '<article class="checkout-card" style="margin:1rem 0"><h4>'+safe(o.id)+' — '+safe(o.status)+'</h4><p><b>Customer:</b> '+safe(o.customer?.name)+' · '+safe(o.customer?.phone)+'</p><p><b>Address:</b> '+safe(o.customer?.address)+'</p><p><b>Items:</b> '+safe((o.items||[]).map(i=>i.quantity+" × "+i.name).join(", "))+'</p><p><b>Total:</b> '+Number(o.total||0).toFixed(2)+' EGP · <b>Payment:</b> '+safe(o.paymentMethod)+'</p><label>Update status <select data-id="'+safe(o.id)+'">'+statuses.map(s=>'<option '+(s===o.status?'selected':'')+'>'+s+'</option>').join("")+'</select></label></article>').join("");
-  container.querySelectorAll("select[data-id]").forEach(sel=>sel.addEventListener("change",async()=>{
-   let cppNotice="";
-   try { cppNotice=await window.CairoBitesCpp.notifyOrder(sel.dataset.id,sel.value); }
-   catch(error) { message.textContent="C++ Observer notification unavailable; browser order status was still updated."; }
-   const updated=manager.updateStatus(sel.dataset.id,sel.value);
-   if (updated && cppNotice) message.textContent=cppNotice;
+  container.querySelectorAll("select[data-id]").forEach(sel=>sel.addEventListener("change",()=>{
+   const orderId=sel.dataset.id, nextStatus=sel.value;
+   window.CairoBitesCpp.notifyOrder(orderId,nextStatus)
+    .then(notice=>{ message.textContent=notice; })
+    .catch(()=>{ message.textContent="C++ Observer notification unavailable; browser order status was still updated."; });
+   manager.updateStatus(orderId,nextStatus);
    render();
   }));
  }

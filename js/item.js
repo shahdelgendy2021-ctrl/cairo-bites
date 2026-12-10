@@ -125,7 +125,7 @@ document.addEventListener('DOMContentLoaded', () => {
     container.innerHTML = html;
 
     const addBtn = document.querySelector('#addOrderBtn');
-    addBtn.addEventListener('click', () => {
+    addBtn.addEventListener('click', async () => {
         const qtyInput = document.querySelector('#qtyInput');
         let qty = 1;
         if (qtyInput) {
@@ -133,11 +133,18 @@ document.addEventListener('DOMContentLoaded', () => {
             if (qty < 1) qty = 1;
         }
         let customizedItem = item;
+        const selectedAddOns = Array.from(document.querySelectorAll('#addOnOptions input:checked')).map(input => input.value);
         document.querySelectorAll('#addOnOptions input:checked').forEach(input => {
             const addOn = CairoBitesPatterns.MENU_ADD_ONS.find(option => option.id === input.value);
             if (addOn) customizedItem = new CairoBitesPatterns.AddOnDecorator(customizedItem, addOn);
         });
-        order.addItem(customizedItem, qty);
+        try {
+            const cppPrice = await window.CairoBitesCpp.decoratedPrice(item.price, selectedAddOns);
+            Object.defineProperty(customizedItem, 'price', { value: cppPrice, configurable: true, enumerable: true });
+            order.addItem(customizedItem, qty);
+        } catch (error) {
+            order.showToast('C++ customization engine could not be loaded. Please refresh and try again.', 'error');
+        }
     });
 
     // Update cart badge if needed

@@ -67,6 +67,19 @@ const { chromium } = require("playwright");
     failures.push("Dashboard Observer did not refresh the order status.");
   } else console.log("PASS dashboard status update through C++ Observer");
 
+  await page.locator("#newItemName").fill("C++ Test Drink");
+  await page.locator("#newItemPrice").fill("12");
+  await page.locator("#newItemType").selectOption("drink");
+  await page.locator("#newItemDescription").fill("Created by the C++ Factory Method integration test.");
+  await page.locator("#addMenuItemForm button[type='submit']").click();
+  await page.waitForFunction(() => {
+    const items = JSON.parse(localStorage.getItem("cairoBitesCustomMenu") || "[]");
+    return items.some(item => item.name === "C++ Test Drink" && item.type === "DrinkItem");
+  });
+  await page.goto("http://127.0.0.1:4173/menu.html");
+  await page.waitForFunction(() => document.body.innerText.includes("C++ Test Drink"));
+  console.log("PASS dashboard Factory Method creates a customer-visible menu item");
+
   console.log("All C++ WebAssembly browser smoke tests passed.");
   await browser.close();
 })().catch(error=>{console.error(error);process.exit(1);});
